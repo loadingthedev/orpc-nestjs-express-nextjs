@@ -2,9 +2,24 @@ import z from "zod";
 import { publicProcedure } from "../lib/orpc";
 import { Todo } from "../db/models/todo.model";
 
+
 export const todoRouter = {
-    getAll: publicProcedure.handler(async () => {
+    getAll: publicProcedure.route({
+        method: "GET",
+        path: "/todos",
+    }). 
+    handler(async () => {
         return await Todo.find().lean();
+    }),
+
+
+    getById: publicProcedure.route({
+        method: "GET",
+        path: "/todos/{id}",
+    })
+    .input(z.object({ id: z.string() }))
+    .handler(async ({ input }) => {
+        return await Todo.findById(input.id).lean();
     }),
 
     create: publicProcedure

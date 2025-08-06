@@ -6,6 +6,7 @@ import cors from "cors";
 import express from "express";
 import { auth } from "./lib/auth";
 import { toNodeHandler } from "better-auth/node";
+import { openapiHandler } from "./lib/orpc-openapi";
 
 const app = express();
 
@@ -19,6 +20,19 @@ app.use(
 );
 
 app.all("/api/auth{/*path}", toNodeHandler(auth));
+
+
+app.use('/api{*path}', async (req, res, next) => {
+ const result = await openapiHandler.handle(req,res, {
+  prefix :"/api",
+  context: await createContext({ req }),
+  })
+   if (!result.matched) {
+    res.statusCode = 404
+    res.end('No procedure matched')
+  }
+  next();
+} )
 
 
 const handler = new RPCHandler(appRouter);
