@@ -1,0 +1,12 @@
+{
+  "name": "@repo/contracts",
+  "version": "0.0.1",
+  "private": true,
+  "exports": {
+    ".": "./planet.ts"
+  },
+  "dependencies": {
+    "@orpc/contract": "^1.7.9",
+    "zod": "^4.0.15"
+  }
+}

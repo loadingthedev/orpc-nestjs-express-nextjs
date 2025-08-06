@@ -50,6 +50,9 @@ importers:
       '@orpc/zod':
         specifier: ^1.7.9
         version: 1.7.9(@orpc/contract@1.7.9)(@orpc/server@1.7.9)(zod@4.0.15)
+      '@repo/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -208,6 +211,9 @@ importers:
       '@orpc/tanstack-query':
         specifier: ^1.5.0
         version: 1.7.9(@orpc/client@1.7.9)(@tanstack/query-core@5.83.1)
+      '@repo/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@tanstack/react-form':
         specifier: ^1.12.3
         version: 1.18.0(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
