@@ -1,24 +1,21 @@
-import {OpenAPIHandler} from "@orpc/openapi/node"
-import  {ZodToJsonSchemaConverter} from "@orpc/zod/zod4"
-import {
-  experimental_SmartCoercionPlugin as SmartCoercionPlugin
-} from '@orpc/json-schema'
-import { OpenAPIReferencePlugin } from '@orpc/openapi/plugins'
-import { appRouter } from "@/routers"
-import { onError } from "@orpc/server"
-import { CORSPlugin } from "@orpc/server/plugins"
+import { experimental_SmartCoercionPlugin as SmartCoercionPlugin } from '@orpc/json-schema';
+import { OpenAPIHandler } from '@orpc/openapi/node';
+import { OpenAPIReferencePlugin } from '@orpc/openapi/plugins';
+import { onError } from '@orpc/server';
+import { CORSPlugin } from '@orpc/server/plugins';
+import { ZodToJsonSchemaConverter } from '@orpc/zod/zod4';
+import { appRouter } from '@/routers';
 
 export const openapiHandler = new OpenAPIHandler(appRouter, {
-    interceptors:[
-        onError((error) => {
-          console.error(error)
-        }), 
-    ],
+  interceptors: [
+    onError((error) => {
+      // biome-ignore lint/suspicious/noConsole: console.error
+      console.error(error);
+    }),
+  ],
   plugins: [
     new OpenAPIReferencePlugin({
-      schemaConverters: [
-        new ZodToJsonSchemaConverter(),
-      ],
+      schemaConverters: [new ZodToJsonSchemaConverter()],
       specGenerateOptions: {
         info: {
           title: 'ORPC Playground',
@@ -27,10 +24,8 @@ export const openapiHandler = new OpenAPIHandler(appRouter, {
       },
     }),
     new SmartCoercionPlugin({
-        schemaConverters: [
-            new ZodToJsonSchemaConverter()
-        ]
-    })
-    ,new CORSPlugin()
-  ]
-})
+      schemaConverters: [new ZodToJsonSchemaConverter()],
+    }),
+    new CORSPlugin(),
+  ],
+});
