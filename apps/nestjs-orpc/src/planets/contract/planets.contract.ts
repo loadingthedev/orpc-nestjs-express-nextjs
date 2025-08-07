@@ -3,9 +3,9 @@ import {
   createPlanetContract,
   findPlanetContract,
   listPlanetContract,
-} from '@repo/contracts';
+} from '@repo/contracts/planet';
 
-export type { Planet } from '@repo/contracts';
+export type { Planet } from '@repo/contracts/planet';
 
 export const contract = populateContractRouterPaths({
   planet: {

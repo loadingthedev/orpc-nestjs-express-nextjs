@@ -3,7 +3,9 @@
   "version": "0.0.1",
   "private": true,
   "exports": {
-    ".": "./planet.ts"
+    ".": "./src/index.ts",
+    "./planet": "./src/planet.ts",
+    "./todo": "./src/todo.ts"
   },
   "dependencies": {
     "@orpc/contract": "^1.7.9",

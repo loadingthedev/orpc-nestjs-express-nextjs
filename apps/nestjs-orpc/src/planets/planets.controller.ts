@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { Implement, implement } from '@orpc/nest';
-import { contract, type Planet } from './planets.contract';
+import { contract, type Planet } from './contract/planets.contract';
 
 @Controller()
 export class PlanetsController {

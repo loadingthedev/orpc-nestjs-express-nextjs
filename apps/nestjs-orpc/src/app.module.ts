@@ -3,6 +3,7 @@ import { ORPCModule, type ORPCModuleConfig, onError } from '@orpc/nest';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PlanetsModule } from './planets/planets.module';
+import { TodosModule } from './todos/todos.module';
 
 const orpcModuleConfig: ORPCModuleConfig = {
   interceptors: [
@@ -16,7 +17,7 @@ const orpcModuleConfig: ORPCModuleConfig = {
 };
 
 @Module({
-  imports: [ORPCModule.forRoot(orpcModuleConfig), PlanetsModule],
+  imports: [ORPCModule.forRoot(orpcModuleConfig), PlanetsModule, TodosModule],
   controllers: [AppController],
   providers: [AppService],
 })

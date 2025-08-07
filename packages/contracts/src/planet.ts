@@ -12,7 +12,7 @@ export type Planet = z.infer<typeof PlanetSchema>;
 export const listPlanetContract = oc
   .route({
     method: 'GET',
-    path: '/planets', // Path is required for NestJS implementation
+    path: '/planets',
   })
   .input(
     z.object({
@@ -25,7 +25,7 @@ export const listPlanetContract = oc
 export const findPlanetContract = oc
   .route({
     method: 'GET',
-    path: '/planets/{id}', // Path is required
+    path: '/planets/{id}',
   })
   .input(PlanetSchema.pick({ id: true }))
   .output(PlanetSchema);
@@ -33,7 +33,7 @@ export const findPlanetContract = oc
 export const createPlanetContract = oc
   .route({
     method: 'POST',
-    path: '/planets', // Path is required
+    path: '/planets',
   })
   .input(PlanetSchema.omit({ id: true }))
   .output(PlanetSchema);

@@ -1,47 +1,45 @@
-import z from "zod";
-import { publicProcedure } from "../lib/orpc";
-import { Todo } from "../db/models/todo.model";
-
+import z from 'zod';
+import { Todo } from '../db/models/todo.model';
+import { publicProcedure } from '../lib/orpc';
 
 export const todoRouter = {
-    getAll: publicProcedure.route({
-        method: "GET",
-        path: "/todos",
-    }). 
-    handler(async () => {
-        return await Todo.find().lean();
+  getAll: publicProcedure
+    .route({
+      method: 'GET',
+      path: '/todos',
+    })
+    .handler(async () => {
+      return await Todo.find().lean();
     }),
 
-
-    getById: publicProcedure.route({
-        method: "GET",
-        path: "/todos/{id}",
+  getById: publicProcedure
+    .route({
+      method: 'GET',
+      path: '/todos/{id}',
     })
     .input(z.object({ id: z.string() }))
     .handler(async ({ input }) => {
-        return await Todo.findById(input.id).lean();
+      return await Todo.findById(input.id).lean();
     }),
 
-    create: publicProcedure
-        .input(z.object({ text: z.string().min(1) }))
-        .handler(async ({ input }) => {
-            const newTodo = await Todo.create({ text: input.text });
-            return newTodo.toObject();
+  create: publicProcedure
+    .input(z.object({ text: z.string().min(1) }))
+    .handler(async ({ input }) => {
+      const newTodo = await Todo.create({ text: input.text });
+      return newTodo.toObject();
     }),
 
-    toggle: publicProcedure
-        .input(z.object({ id: z.string(), completed: z.boolean() }))
-        .handler(async ({ input }) => {
-            await Todo.updateOne({ id: input.id }, { completed: input.completed });
-            return { success: true };
+  toggle: publicProcedure
+    .input(z.object({ id: z.string(), completed: z.boolean() }))
+    .handler(async ({ input }) => {
+      await Todo.updateOne({ id: input.id }, { completed: input.completed });
+      return { success: true };
     }),
 
-    delete: publicProcedure
-        .input(z.object({ id: z.string() }))
-        .handler(async ({ input }) => {
-            await Todo.deleteOne({ id: input.id });
-            return { success: true };
+  delete: publicProcedure
+    .input(z.object({ id: z.string() }))
+    .handler(async ({ input }) => {
+      await Todo.deleteOne({ id: input.id });
+      return { success: true };
     }),
 };
-
-

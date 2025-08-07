@@ -3,9 +3,9 @@ import type { ContractRouterClient } from '@orpc/contract';
 import type { JsonifiedClient } from '@orpc/openapi-client';
 import { OpenAPILink } from '@orpc/openapi-client/fetch';
 import { createTanstackQueryUtils } from '@orpc/tanstack-query';
+import { router } from '@repo/contracts';
 import { QueryCache, QueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { router } from '@/app/planets/contract-router';
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
